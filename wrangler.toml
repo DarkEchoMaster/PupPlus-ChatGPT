@@ -5,5 +5,5 @@ pages_build_output_dir = "./dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "pupplus"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "6718b225-fd6d-4bd3-b487-40a6862b6fe6"
 migrations_dir = "migrations"
