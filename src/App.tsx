@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { FacilityDashboard, SportDirectory, SportPage, TrainingDirectory, TrainingProgramPage } from "./Portal";
-import { Activity, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Dumbbell, MapPin, Menu, Plus, Search, ShieldCheck, Trophy, Users, X, Volleyball, Footprints, Building2 } from "lucide-react";
+import { Activity, ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Dumbbell, MapPin, Menu, Plus, Search, ShieldCheck, Trophy, Users, X, Volleyball, Footprints, Building2 } from "lucide-react";
 
 type Game={id:string;title:string;venue:string;address:string;city:string;starts_at:string;duration_minutes:number;format:string;skill_level:string;price_cents:number;capacity:number;booked:number;sport?:string;activity_type?:string;organizer_type:string};
 type GamesResponse={games?:Game[];error?:string};
