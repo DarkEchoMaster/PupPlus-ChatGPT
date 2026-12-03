@@ -15,14 +15,14 @@ export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
 export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
  try {
   const body = await request.json() as Record<string, unknown>;
-  const required = ["organizerType","organizerId","title","venue","address","city","startsAt","format","skillLevel","capacity"];
+  const required = ["organizerType","organizerId","sport","activityType","title","venue","address","city","startsAt","format","skillLevel","capacity"];
   for (const key of required) if (!body[key]) return json({ error: "Missing field: "+key }, 400);
   if (!["player","club"].includes(String(body.organizerType))) return json({ error: "Invalid organizer type" }, 400);
   const capacity = Number(body.capacity), price = Math.round(Number(body.price ?? 0) * 100);
   if (!Number.isInteger(capacity) || capacity < 2 || capacity > 100 || !Number.isFinite(price) || price < 0) return json({ error: "Check capacity and price" }, 400);
   const id = crypto.randomUUID();
-  await env.DB.prepare("INSERT INTO games (id,organizer_type,organizer_id,title,description,venue,address,city,starts_at,duration_minutes,format,skill_level,price_cents,capacity) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
-   .bind(id,body.organizerType,body.organizerId,body.title,body.description ?? "",body.venue,body.address,body.city,body.startsAt,Number(body.durationMinutes ?? 90),body.format,body.skillLevel,price,capacity).run();
+  await env.DB.prepare("INSERT INTO games (id,organizer_type,organizer_id,sport,activity_type,title,description,venue,address,city,starts_at,duration_minutes,format,skill_level,price_cents,capacity) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+   .bind(id,body.organizerType,body.organizerId,body.sport,body.activityType,body.title,body.description ?? "",body.venue,body.address,body.city,body.startsAt,Number(body.durationMinutes ?? 90),body.format,body.skillLevel,price,capacity).run();
   return json({ id, created: true }, 201);
  } catch { return json({ error: "Could not create game. Verify D1 is configured." }, 500); }
 };
