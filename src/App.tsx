@@ -24,7 +24,7 @@ function LoginPage(){
  const params=new URLSearchParams(window.location.search);
  const facility=params.get("type")==="facility";
  const booking=params.get("intent")==="booking";
- const [mode,setMode]=useState<"login"|"register">("login");
+ const [mode,setMode]=useState<"login"|"register">(params.get("mode")==="register"?"register":"login");
  const [name,setName]=useState("");
  const [email,setEmail]=useState("");
  const [password,setPassword]=useState("");
