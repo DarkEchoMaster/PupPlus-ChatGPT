@@ -357,3 +357,30 @@ img,video,iframe{max-width:100%}
 .door-toggle.enabled{border-color:#b8d8c2;background:#edf8f0;color:#176b37}
 .door-toggle.enabled span{background:#25964d}
 @media(max-width:560px){.facility-door-setting{align-items:flex-start;flex-direction:column}.door-toggle{align-self:flex-start}}
+
+
+/* Facility management dashboard */
+.facility-dashboard{margin:26px 0;padding:24px;background:#fff;border:1px solid #e7ece5;border-radius:18px;box-shadow:0 12px 35px rgba(25,45,25,.06)}
+.facility-dashboard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:18px}
+.facility-dashboard-head h2{margin:7px 0;font-size:28px;color:#263329}
+.facility-dashboard-head p{margin:0;color:#718071;font-size:13px}
+.facility-back{display:block;border:0;background:none;padding:0 0 15px;color:#557a45;font-weight:800;cursor:pointer}
+.facility-tool-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0;border-top:1px solid #edf0eb;border-bottom:1px solid #edf0eb}
+.facility-tool-nav button{white-space:nowrap;border:1px solid #e4e9e2;border-radius:9px;background:#fff;padding:10px 13px;color:#586457;font-size:12px;font-weight:750;cursor:pointer}
+.facility-tool-nav button.active{background:#263b2b;border-color:#263b2b;color:#fff}
+.facility-tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:20px}
+.facility-tool-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;border:1px solid #e6ebe4;border-radius:13px;background:#fbfcfa;padding:18px;cursor:pointer;color:#354537}
+.facility-tool-grid button svg{width:22px;height:22px;color:#668b52}
+.facility-tool-grid button b{font-size:13px}.facility-tool-grid button span{font-size:11px;color:#7b8879}
+.facility-tool-section{padding-top:20px}.facility-tool-section h3{margin:0 0 6px;color:#2e3e31;font-size:20px}.facility-tool-section>p{margin:0 0 18px;color:#758174;font-size:13px}
+.facility-tool-form{display:grid;gap:13px;padding:17px;border:1px solid #e8ece6;border-radius:13px;background:#fbfcfa}
+.facility-tool-form label{display:grid;gap:6px;color:#657261;font-size:10px;font-weight:850;letter-spacing:.06em}
+.facility-tool-form input,.facility-tool-form select,.facility-tool-form textarea{width:100%;min-width:0;border:1px solid #dfe5dc;border-radius:8px;background:#fff;padding:11px;color:#29372b;font-size:13px;letter-spacing:normal}
+.facility-tool-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.facility-tool-list{display:grid;gap:0;margin-top:16px}
+.facility-tool-list article{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 3px;border-bottom:1px solid #edf0eb}
+.facility-tool-list article div{display:grid;gap:5px}.facility-tool-list article b{color:#344435;font-size:13px}.facility-tool-list article span{color:#7a8678;font-size:11px}.facility-tool-list article strong{color:#4c6944;font-size:12px;text-align:right}
+.facility-empty-note{padding:16px;border-radius:10px;background:#f7f9f5;color:#7a8777;font-size:12px}
+.owned-facility{display:block}.owned-facility-select{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:0;background:transparent;padding:0 0 12px;cursor:pointer}.owned-facility-select h3{margin:0 0 5px;color:#2f3d31;font-size:14px}.owned-facility-select p{margin:0;color:#7a8675;font-size:11px}.owned-facility-select>b{color:#587d48;font-size:11px;white-space:nowrap}.owned-facility.selected{background:#f8fbf6;border-radius:10px;padding:12px}.owned-facility.selected .facility-door-setting{padding-bottom:2px}
+@media(max-width:760px){.facility-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.facility-tool-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.facility-dashboard{padding:16px}.facility-dashboard-head{align-items:flex-start}.facility-dashboard-head .outline-btn{font-size:11px;padding:8px}}
+@media(max-width:420px){.facility-tool-grid{grid-template-columns:1fr 1fr}.facility-tool-fields{grid-template-columns:1fr}.facility-dashboard-head h2{font-size:23px}}
