@@ -279,3 +279,22 @@ img,video,iframe{max-width:100%}
 .game-detail-map iframe{display:block;width:100%;height:190px;border:0}
 .game-detail-map>a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;color:#5d8542;text-decoration:none;font-size:10px;font-weight:800}
 @media(max-width:560px){.host-location-map{height:250px}.host-map-search{gap:6px;padding-left:9px}.host-map-search button{padding:10px 9px}}
+
+
+/* Map location controls and branded draggable marker */
+.host-map-picker{margin:24px 0 25px}
+.host-map-search{margin-bottom:18px;min-height:58px;padding:8px 10px 8px 15px;background:#fff;border:1px solid #dfe7d9;border-radius:9px;box-shadow:0 5px 16px #17201908}
+.host-map-search:focus-within{border-color:#8dc65e;box-shadow:0 0 0 3px #a5e76b30}
+.host-map-search input{font-size:12px!important}
+.host-map-search button{min-height:40px;padding:0 16px;font-size:11px}
+.host-location-map{height:320px;border:1px solid #dce5d8;border-radius:11px;box-shadow:0 8px 24px #1720190a}
+.pupplus-leaflet-icon{background:transparent;border:0}
+.pupplus-map-pin{position:relative;display:block;width:32px;height:32px;margin:0 auto;background:#a5e76b;border:3px solid #172719;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);box-shadow:0 4px 12px #10181155}
+.pupplus-map-pin:after{content:'';position:absolute;inset:7px;border:2px solid #172719;border-radius:50%;background:#fff}
+.pupplus-map-pin span{position:absolute;inset:-7px;border:1px solid #a5e76b88;border-radius:50%;animation:pupplus-pin-pulse 2s ease-out infinite}
+@keyframes pupplus-pin-pulse{0%{transform:scale(.75);opacity:.8}100%{transform:scale(1.65);opacity:0}}
+.host-pin-location{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;margin:16px 0 18px;background:#f1f7ec;border:1px solid #e1edd8;border-radius:8px;color:#649342}
+.host-pin-location>span{display:grid;gap:4px;min-width:0}
+.host-pin-location b{font-size:10px;color:#40563a;letter-spacing:.3px}
+.host-pin-location small{font-size:11px;color:#71806e;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:560px){.host-map-picker{margin:22px 0}.host-map-search{margin-bottom:15px;min-height:54px;padding-left:11px}.host-map-search button{padding:0 12px}.host-location-map{height:270px}.host-pin-location{padding:12px}}
