@@ -26,7 +26,12 @@ export const onRequestPost:PagesFunction<Env>=async({env,request,params})=>{
    if(name.length<2||name.length>80)return json({error:"Enter your name (2–80 characters)."},400);
    const salt=hex(bytes(16));const hash=await passwordHash(password,salt);const id=crypto.randomUUID();
    try{await env.DB.prepare("INSERT INTO users(id,name,email,password_hash,password_salt,account_type,display_name,role) VALUES(?,?,?,?,?,?,?,?)").bind(id,name,email,hash,salt,accountType,name,accountType==="facility"?"club":"player").run()}
-   catch{return json({error:"An account with that email may already exist."},409)}
+   catch(error){
+    const message=error instanceof Error?error.message:String(error);
+    if(/unique constraint|users\.email/i.test(message))return json({error:"An account with that email already exists. Try signing in instead."},409);
+    console.error("PupPlus registration insert failed:",message);
+    throw error;
+   }
    user={id,name,email,account_type:accountType};
   }else{
    const row=await env.DB.prepare("SELECT id,name,email,password_hash,password_salt,account_type FROM users WHERE email=? COLLATE NOCASE").bind(email).first<UserRow&{password_hash:string;password_salt:string}>();
@@ -35,5 +40,9 @@ export const onRequestPost:PagesFunction<Env>=async({env,request,params})=>{
   }
   const setCookie=await issueSession(env,user.id);
   return json({success:true,user:{id:user.id,name:user.name,email:user.email,accountType:user.account_type}},200,{"set-cookie":setCookie});
- }catch{return json({error:"Authentication is not ready. Confirm the PupPlus D1 migration has been applied."},503)}
+ }catch(error){
+  const detail=error instanceof Error?error.message:String(error);
+  console.error("PupPlus authentication request failed:",detail);
+  return json({error:action==="register"?"Account creation failed. Please try again. ("+detail+")":"Sign-in is temporarily unavailable. Please try again."},503);
+ }
 };
