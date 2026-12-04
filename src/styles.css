@@ -117,3 +117,42 @@
 .book-btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
 @media(max-width:800px){.auth-layout{grid-template-columns:1fr;gap:35px;padding:55px 22px}.auth-intro h1{font-size:48px}.game-detail-grid{grid-template-columns:1fr}.game-detail-side{position:static}}
 @media(max-width:560px){.auth-layout{padding:42px 18px}.auth-card{padding:24px}.auth-intro h1{font-size:42px}.game-detail-art{height:190px}.game-detail-panel,.game-detail-side{padding:20px}.portal-wrap>h1{font-size:42px}}
+
+/* Refined PupPlus navigation and sport-specific image layouts */
+.nav{height:82px;padding-left:max(calc((100vw - 1240px)/2),5vw);padding-right:max(calc((100vw - 1240px)/2),5vw);border-bottom:1px solid #ffffff12;box-shadow:0 8px 28px #07100922}
+.nav .brand{font-size:23px;letter-spacing:-1.2px}
+.nav .brand-mark{width:38px;height:38px;border-radius:11px}
+.nav-links{margin-left:auto;margin-right:34px;gap:8px;align-items:center}
+.nav-links a{padding:11px 14px;border-radius:7px;color:#d1dbce;transition:background .18s,color .18s}
+.nav-links a:hover{background:#ffffff12;color:#a5e76b}
+.nav-actions{align-items:center;gap:18px}
+.nav .login-btn{color:#dce5d9;text-decoration:none;font-size:12px}
+.nav .nav-cta{border-radius:7px;padding:13px 17px;box-shadow:0 5px 15px #a5e76b20}
+.mobile-login-link,.mobile-create-link{display:none}
+.game-photo.sport-photo{background-size:cover;background-position:center}
+.game-detail-art.sport-detail-photo{background-size:cover;background-position:center;min-height:280px}
+.sport-tile{padding:0;overflow:hidden;min-height:275px}
+.sport-tile-image{height:145px;display:flex;align-items:flex-start;padding:17px;background-size:cover;background-position:center}
+.sport-tile-icon{background:#a5e76b;color:#182517;box-shadow:0 5px 18px #0003}
+.sport-tile h2,.sport-tile p,.sport-tile>small{margin-left:20px;margin-right:20px}
+.sport-tile h2{margin-top:17px}
+.sport-tile p{min-height:35px}
+.sport-tile>small{display:block;margin-bottom:18px}
+.sport-tile .tile-arrow{top:auto;bottom:17px;right:18px}
+.sport-hero-panel{background-size:cover;background-position:center;min-height:285px}
+@media(max-width:900px){.nav{padding-left:24px;padding-right:24px}.nav-links{margin-right:14px;gap:2px}}
+@media(max-width:620px){
+ .nav{height:70px;padding:0 18px}
+ .nav .brand{font-size:21px}
+ .nav-actions{margin-left:auto;margin-right:12px}
+ .nav .nav-cta{padding:10px 12px;font-size:10px}
+ .menu-btn{width:39px;height:39px;display:grid;place-items:center;border:1px solid #ffffff2b;border-radius:8px;background:#ffffff0b;color:#fff}
+ .nav-links{display:none;position:absolute;top:70px;left:12px;right:12px;margin:0;padding:12px;background:#17231a;border:1px solid #ffffff20;border-radius:12px;box-shadow:0 20px 45px #0006;flex-direction:column;align-items:stretch;gap:5px}
+ .nav-links.open{display:flex}
+ .nav-links a{padding:14px 13px;border-radius:7px;font-size:13px}
+ .mobile-login-link{display:block!important;border-top:1px solid #ffffff18!important;margin-top:5px;padding-top:17px!important}
+ .mobile-create-link{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:7px;background:#a5e76b;color:#172414;padding:13px;font-weight:800;font-size:12px;margin-top:4px}
+ .nav-actions .nav-cta{display:none}
+ .sport-tile{min-height:255px}
+ .sport-tile-image{height:135px}
+}
