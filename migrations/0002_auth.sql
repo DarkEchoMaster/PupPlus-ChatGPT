@@ -1,13 +1,11 @@
--- PupPlus account authentication
-CREATE TABLE IF NOT EXISTS users (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  email TEXT NOT NULL COLLATE NOCASE UNIQUE,
-  password_hash TEXT NOT NULL,
-  password_salt TEXT NOT NULL,
-  account_type TEXT NOT NULL CHECK (account_type IN ('player','facility')),
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
+-- Extend the existing PupPlus users table for password-based authentication.
+-- The base users table is created by 0001 and is referenced by clubs/bookings/facilities.
+ALTER TABLE users ADD COLUMN name TEXT;
+ALTER TABLE users ADD COLUMN password_hash TEXT;
+ALTER TABLE users ADD COLUMN password_salt TEXT;
+ALTER TABLE users ADD COLUMN account_type TEXT NOT NULL DEFAULT 'player'
+  CHECK (account_type IN ('player','facility'));
+
 CREATE TABLE IF NOT EXISTS user_sessions (
   id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
