@@ -1,0 +1,2 @@
+ALTER TABLE games ADD COLUMN latitude REAL;
+ALTER TABLE games ADD COLUMN longitude REAL;
