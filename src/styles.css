@@ -184,3 +184,84 @@
 .auth-feedback{padding:11px 12px;border-radius:7px;margin-top:13px;font-size:11px;line-height:1.5}
 .auth-feedback.error{background:#fff0ed;color:#a33d2b;border:1px solid #f3d4cc}
 .auth-feedback.success{background:#eff8e9;color:#426b2b;border:1px solid #d8eacb}
+
+
+/* Dedicated, image-led host-a-game experience */
+html,body,#root{width:100%;max-width:100%;overflow-x:clip}
+body{position:relative}
+.app,.portal-page,.auth-page,.host-page{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+img,video,iframe{max-width:100%}
+.host-page{min-height:100vh;background:#f4f7f1;color:#172019}
+.host-nav{height:72px;padding:0 max(calc((100vw - 1240px)/2),5vw);display:flex;align-items:center;justify-content:space-between;background:#111b13}
+.host-nav>a:last-child{display:flex;align-items:center;gap:8px;color:#d7e1d3;text-decoration:none;font-size:12px;font-weight:700}
+.host-layout{width:min(1240px,100%);margin:0 auto;padding:58px 28px 80px;display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:54px;align-items:start}
+.host-aside{position:sticky;top:28px;min-width:0}
+.host-aside h1{font:700 clamp(42px,5vw,62px)/1.02 'Space Grotesk';letter-spacing:-3px;margin:17px 0}
+.host-aside h1 em{font-style:normal;color:#70b642}
+.host-aside>p{max-width:420px;color:#71806e;font-size:13px;line-height:1.8}
+.host-aside-photo{height:235px;margin-top:28px;border-radius:13px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:18px;overflow:hidden}
+.host-aside-photo span{display:flex;align-items:center;gap:8px;color:#fff;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.host-benefits{display:grid;gap:13px;margin-top:22px}
+.host-benefits span{display:flex;align-items:center;gap:10px;color:#43523f;font-size:11px;font-weight:700}
+.host-benefits svg{width:17px;height:17px;color:#70a94a}
+.host-builder{min-width:0;background:#fff;border:1px solid #e1e9dd;border-radius:14px;padding:32px;box-shadow:0 18px 55px #1720190a}
+.host-builder-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.host-builder-top h2{font:700 32px 'Space Grotesk';letter-spacing:-1.5px;margin:8px 0 0}
+.host-builder-top h2 em{font-style:normal;color:#70b642}
+.host-step-count{white-space:nowrap;color:#78906d;font-size:9px;font-weight:900;letter-spacing:1px}
+.host-stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:30px 0 10px}
+.host-stepper>div{min-width:0;display:grid;justify-items:center;gap:7px;color:#9aa596;text-align:center}
+.host-stepper i{width:28px;height:28px;border:1px solid #dce5d8;border-radius:50%;display:grid;place-items:center;font-size:10px;font-style:normal;font-weight:800}
+.host-stepper span{font-size:8px;font-weight:700;line-height:1.3}
+.host-stepper>div.active{color:#548b34}
+.host-stepper>div.active i{background:#a5e76b;border-color:#a5e76b;color:#172414}
+.host-progress{height:4px;border-radius:9px;background:#edf1e9;overflow:hidden;margin-bottom:30px}
+.host-progress i{display:block;height:100%;background:#83bd5b;transition:width .2s ease}
+.host-form-step h3{font:700 23px 'Space Grotesk';margin:0 0 7px;letter-spacing:-.5px}
+.host-form-step>p{font-size:11px;color:#7b8777;line-height:1.6;margin:0 0 23px}
+.host-form-step>label,.host-field-row label{display:grid;gap:8px;margin:17px 0;color:#586653;font-size:9px;font-weight:900;letter-spacing:1px}
+.host-form-step input,.host-form-step select,.host-form-step textarea{width:100%;min-width:0;min-height:46px;box-sizing:border-box;border:1px solid #dfe6db;border-radius:7px;padding:12px 13px;background:#fbfcfa;color:#263326;font:500 12px 'DM Sans';outline-color:#83bd5b}
+.host-form-step textarea{resize:vertical}
+.host-sport-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 25px}
+.host-sport-card{height:104px;min-width:0;border:2px solid transparent;border-radius:8px;background-size:cover;background-position:center;display:flex;align-items:flex-end;justify-content:space-between;padding:11px;color:#fff;text-align:left;font-size:11px;font-weight:900;box-shadow:inset 0 0 0 1px #ffffff20}
+.host-sport-card.selected{border-color:#a5e76b;box-shadow:0 0 0 2px #a5e76b45}
+.host-sport-card svg{color:#a5e76b;flex:0 0 auto}
+.host-field-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.host-info{display:flex;align-items:flex-start;gap:10px;background:#f1f7ec;border:1px solid #e1edd8;border-radius:8px;padding:13px;color:#65745d;font-size:10px;line-height:1.6;margin-top:20px}
+.host-info svg{flex:0 0 auto;color:#6d9f49}
+.host-review{border:1px solid #e3e9df;border-radius:10px;overflow:hidden;background:#fbfcfa}
+.host-review-image{height:150px;background-size:cover;background-position:center}
+.host-review-content{padding:19px}
+.host-review-content>span{font-size:9px;color:#649840;font-weight:900;letter-spacing:1px}
+.host-review-content h3{margin:9px 0 13px}
+.host-review-content p{display:flex;align-items:center;gap:8px;color:#65725f;font-size:11px}
+.host-review-content p svg{color:#78a653}
+.host-review-content small{color:#899485;font-size:10px}
+.host-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:28px;padding-top:20px;border-top:1px solid #edf0ea}
+.host-back,.host-next{min-height:46px;border-radius:7px;padding:0 17px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:900}
+.host-back{border:1px solid #dce5d8;background:#fff;color:#4d5c48}
+.host-next{border:0;background:#a5e76b;color:#172414}
+.host-next:disabled{opacity:.65;cursor:wait}
+.host-error{margin-top:15px;padding:11px;border-radius:7px;background:#fff0ed;border:1px solid #f3d4cc;color:#a33d2b;font-size:11px}
+@media(max-width:850px){.host-layout{grid-template-columns:1fr;gap:28px;padding:35px 20px 55px}.host-aside{position:static}.host-aside-photo{height:170px;margin-top:18px}.host-benefits{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.host-benefits span{align-items:flex-start;font-size:10px}}
+@media(max-width:560px){
+ .host-nav{height:64px;padding:0 17px}
+ .host-layout{padding:25px 14px 40px;gap:20px}
+ .host-aside h1{font-size:42px;letter-spacing:-2px}
+ .host-aside>p{font-size:12px}
+ .host-aside-photo{height:135px}
+ .host-benefits{grid-template-columns:1fr 1fr}
+ .host-benefits span:last-child{grid-column:1/-1}
+ .host-builder{padding:21px 16px;border-radius:11px}
+ .host-builder-top h2{font-size:28px}
+ .host-stepper{gap:3px;margin-top:23px}
+ .host-stepper i{width:25px;height:25px}
+ .host-stepper span{font-size:7px}
+ .host-sport-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .host-sport-card{height:88px}
+ .host-field-row{grid-template-columns:1fr;gap:0}
+ .host-form-step h3{font-size:21px}
+ .host-actions{justify-content:stretch}
+ .host-actions button{flex:1}
+}
+@media(max-width:360px){.host-builder{padding:18px 12px}.host-stepper span{font-size:6px}.host-builder-top h2{font-size:25px}}
