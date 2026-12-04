@@ -330,3 +330,18 @@ img,video,iframe{max-width:100%}
 .facility-review-status.active{background:#edf7e8;color:#548437}.facility-no-results{min-height:200px;display:grid;place-content:center;justify-items:center;gap:10px;color:#82907d;text-align:center}
 .facility-no-results b{color:#43533e;font-size:13px}.facility-no-results span{font-size:11px}
 @media(max-width:700px){.account-page{padding:0 14px 45px}.account-wrap{margin:36px auto}.account-card{padding:20px}.account-identity{align-items:flex-start;flex-wrap:wrap}.account-type{margin-left:0}.account-details,.facility-work-grid{grid-template-columns:1fr}.account-actions{align-items:stretch}.account-actions>*{flex:1;text-align:center}.account-nav{height:65px}}
+
+
+/* Signed-in identity card inside the mobile navigation */
+.menu-profile{display:none}
+@media(max-width:850px){
+ .nav-links.open .menu-profile{display:grid;gap:11px;margin:10px 0 4px;padding:15px;background:#1b291d;border:1px solid #344532;border-radius:11px}
+ .menu-profile-top{display:flex;align-items:center;gap:11px;min-width:0}
+ .menu-avatar{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:50%;background:#a5e76b;color:#172414;font-size:17px;font-weight:900}
+ .menu-profile-copy{display:grid;gap:4px;min-width:0}
+ .menu-profile-copy b{color:#fff;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .menu-profile-copy small{color:#aab8a5;font-size:10px;overflow-wrap:anywhere}
+ .menu-account-type{justify-self:start;padding:5px 9px;border-radius:20px;background:#293c2a;color:#b9e89a;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+ .nav-links .menu-profile-link{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:7px;background:#a5e76b;color:#172414;font-size:11px;font-weight:900;text-decoration:none}
+ .nav-links .mobile-login-link{display:flex;align-items:center;gap:8px}
+}
