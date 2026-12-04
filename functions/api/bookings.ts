@@ -15,6 +15,7 @@ export const onRequestPost:PagesFunction<Env>=async({env,request})=>{
   const game=await env.DB.prepare("SELECT id,title,sport,activity_type,venue,address,city,starts_at,duration_minutes,price_cents,capacity,status FROM games WHERE id=?").bind(gameId).first<any>();
   if(!game||game.status==="cancelled"||game.status==="completed")return json({error:"This event is no longer available."},404);
   if(!game.starts_at||!Number.isFinite(Date.parse(String(game.starts_at)))||Date.parse(String(game.starts_at))<=Date.now())return json({error:"Ticket sales have closed because this event has started or passed."},410);
+  if(Number(game.price_cents)>0)return json({error:"Paid ticket checkout is not enabled yet. Online payment processing must be connected before this event can accept paid purchases."},503);
   const existing=await env.DB.prepare("SELECT id,status FROM bookings WHERE game_id=? AND player_id=? AND status IN ('confirmed','pending')").bind(gameId,user.id).first<{id:string;status:string}>();
   if(existing)return json({bookingId:existing.id,gameId,status:existing.status,game});
   if(game.status!=="open")return json({error:"This event is full or closed."},409);
