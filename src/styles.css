@@ -298,3 +298,35 @@ img,video,iframe{max-width:100%}
 .host-pin-location b{font-size:10px;color:#40563a;letter-spacing:.3px}
 .host-pin-location small{font-size:11px;color:#71806e;line-height:1.5;overflow-wrap:anywhere}
 @media(max-width:560px){.host-map-picker{margin:22px 0}.host-map-search{margin-bottom:15px;min-height:54px;padding-left:11px}.host-map-search button{padding:0 12px}.host-location-map{height:270px}.host-pin-location{padding:12px}}
+
+/* Authenticated profile and facility workspaces */
+.account-page{min-height:100vh;background:#f6f8f4;color:#1d2b1d;padding:0 20px 70px}
+.account-nav{height:76px;max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5eae1}
+.account-nav>a:last-child{display:flex;align-items:center;gap:8px;color:#52634d;text-decoration:none;font-size:12px;font-weight:800}
+.account-wrap{max-width:1000px;margin:58px auto}
+.account-wrap>h1,.account-card h1{font-size:clamp(38px,6vw,58px);letter-spacing:-2.5px;margin:10px 0 26px}
+.account-wrap>h1 em,.account-card h1 em{color:#79a84f;font-style:normal}
+.account-card{background:#fff;border:1px solid #e3e9df;border-radius:14px;padding:28px;box-shadow:0 12px 35px #1b2b1808}
+.account-card>h2{font-size:21px;margin:0 0 8px}
+.account-card>p,.account-lead{color:#71806d;font-size:13px;line-height:1.7}
+.account-identity{display:flex;align-items:center;gap:16px;padding-bottom:24px;border-bottom:1px solid #edf0ea}
+.account-avatar{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#eaf4e3;color:#47702f;font-size:23px;font-weight:900}
+.account-identity h2{margin:0 0 4px;font-size:20px}.account-identity p{margin:0;color:#7b8777;font-size:12px}
+.account-type{margin-left:auto;border-radius:30px;background:#f0f6eb;color:#557b3c;padding:8px 12px;font-size:10px;font-weight:900}
+.account-details{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:25px 0}
+.account-details>div{display:grid;gap:7px}.account-details small{font-size:9px;letter-spacing:1px;color:#889383;font-weight:900}.account-details b{font-size:13px;color:#293929}
+.account-verified{display:flex;align-items:center;gap:6px;color:#5d913b!important}
+.account-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #edf0ea;padding-top:22px}
+.account-secondary,.account-logout{border:1px solid #dfe7da;border-radius:7px;padding:13px 16px;background:#fff;color:#53634d;text-decoration:none;font-size:11px;font-weight:900}
+.account-logout{cursor:pointer}.account-error{padding:12px;border-radius:8px;background:#fff0ed;color:#9a3d2c;font-size:12px;margin:16px 0}
+.account-card form{display:grid;gap:14px;margin-top:20px}.account-card form label{display:grid;gap:7px;font-size:9px;letter-spacing:1px;font-weight:900;color:#64715e}
+.account-card form input,.account-card form textarea{width:100%;box-sizing:border-box;border:1px solid #dfe6db;border-radius:7px;padding:12px;background:#fbfcfa;color:#263326;font:500 12px 'DM Sans'}
+.account-card form .portal-primary{justify-content:center;cursor:pointer}.account-card form button:disabled{opacity:.6}
+.facility-work-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.facility-list-head{display:flex;align-items:center;justify-content:space-between}.facility-list-head span{background:#eff5e9;border-radius:20px;padding:6px 10px;color:#5d8542;font-size:11px;font-weight:900}
+.owned-facility{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid #edf0ea}
+.owned-facility h3{margin:0 0 5px;font-size:14px}.owned-facility p{margin:0;color:#7a8675;font-size:11px}
+.facility-review-status{padding:6px 9px;border-radius:20px;background:#fff4df;color:#9a6b21;font-size:9px;font-weight:900;text-transform:uppercase}
+.facility-review-status.active{background:#edf7e8;color:#548437}.facility-no-results{min-height:200px;display:grid;place-content:center;justify-items:center;gap:10px;color:#82907d;text-align:center}
+.facility-no-results b{color:#43533e;font-size:13px}.facility-no-results span{font-size:11px}
+@media(max-width:700px){.account-page{padding:0 14px 45px}.account-wrap{margin:36px auto}.account-card{padding:20px}.account-identity{align-items:flex-start;flex-wrap:wrap}.account-type{margin-left:0}.account-details,.facility-work-grid{grid-template-columns:1fr}.account-actions{align-items:stretch}.account-actions>*{flex:1;text-align:center}.account-nav{height:65px}}
