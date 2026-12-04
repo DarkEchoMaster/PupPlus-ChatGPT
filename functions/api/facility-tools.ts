@@ -23,7 +23,7 @@ async function facilityData(env:Env,id:string){
   env.DB.prepare("SELECT * FROM facilities WHERE id=?").bind(id).first(),
   env.DB.prepare("SELECT id,name,sport,space_type,capacity,hourly_rate_cents,status,created_at FROM facility_spaces WHERE facility_id=? ORDER BY created_at DESC").bind(id).all(),
   env.DB.prepare("SELECT id,title,sport,description,starts_at,capacity,price_cents,status,created_at FROM facility_events WHERE facility_id=? ORDER BY starts_at DESC").bind(id).all(),
-  env.DB.prepare("SELECT r.id,r.space_id,r.customer_id,r.starts_at,r.ends_at,r.total_cents,r.status,r.created_at,s.name AS space_name,u.display_name AS customer_name,u.email AS customer_email FROM facility_reservations r LEFT JOIN facility_spaces s ON s.id=r.space_id LEFT JOIN users u ON u.id=r.customer_id WHERE r.facility_id=? ORDER BY r.starts_at DESC LIMIT 150").bind(id).all(),
+  env.DB.prepare("SELECT r.id,r.space_id,r.customer_id,r.starts_at,r.ends_at,r.total_cents,r.status,r.created_at,s.name AS space_name,u.display_name AS customer_name,u.email AS customer_email,ci.checked_in_at FROM facility_reservations r LEFT JOIN facility_spaces s ON s.id=r.space_id LEFT JOIN users u ON u.id=r.customer_id LEFT JOIN facility_checkins ci ON ci.reservation_id=r.id WHERE r.facility_id=? ORDER BY r.starts_at DESC LIMIT 150").bind(id).all(),
   env.DB.prepare("SELECT s.id,s.role,s.created_at,u.display_name,u.email FROM facility_staff s JOIN users u ON u.id=s.user_id WHERE s.facility_id=? ORDER BY s.created_at DESC").bind(id).all(),
   env.DB.prepare("SELECT id,email,role,expires_at,created_at FROM facility_staff_invites WHERE facility_id=? AND accepted_at IS NULL AND expires_at>datetime('now') ORDER BY created_at DESC").bind(id).all(),
   env.DB.prepare("SELECT b.id AS booking_id,g.title AS game_title,g.starts_at,g.venue,u.display_name AS attendee_name,u.email,b.status,ci.checked_in_at FROM bookings b JOIN games g ON g.id=b.game_id JOIN users u ON u.id=b.player_id LEFT JOIN facility_checkins ci ON ci.booking_id=b.id WHERE (lower(g.venue)=lower((SELECT name FROM facilities WHERE id=?)) OR lower(g.address)=lower((SELECT address FROM facilities WHERE id=?))) AND g.starts_at>=datetime('now','-1 day') AND g.starts_at<=datetime('now','+14 day') AND b.status='confirmed' ORDER BY g.starts_at,b.created_at").bind(id,id).all()
@@ -41,7 +41,7 @@ export const onRequestGet:PagesFunction<Env>=async({env,request})=>{
   if(!id)return json({error:"Choose a facility."},400);
   const a=await access(env,user,id);if(!a)return json({error:"Facility not found or access denied."},404);
   const data=await facilityData(env,id);
-  return json({...data,role:a.role});
+  return json({...data,staff:a.role==="checkin"?[]:data.staff,invites:a.role==="checkin"?[]:data.invites,role:a.role});
  }catch(error){console.error("Facility dashboard lookup failed",error);return json({error:"Could not load facility dashboard."},500);}
 };
 export const onRequestPost:PagesFunction<Env>=async({env,request})=>{
