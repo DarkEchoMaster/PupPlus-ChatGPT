@@ -265,3 +265,17 @@ img,video,iframe{max-width:100%}
  .host-actions button{flex:1}
 }
 @media(max-width:360px){.host-builder{padding:18px 12px}.host-stepper span{font-size:6px}.host-builder-top h2{font-size:25px}}
+
+.host-map-picker{margin:18px 0 22px;min-width:0}
+.host-map-search{display:flex;align-items:center;gap:9px;padding:7px 8px 7px 13px;border:1px solid #dfe6db;border-radius:8px;background:#fbfcfa;color:#78906d}
+.host-map-search input{flex:1;min-width:0;border:0!important;background:transparent!important;padding:9px 0!important;outline:none!important;font-size:11px!important}
+.host-map-search button{flex:0 0 auto;border:0;border-radius:6px;background:#a5e76b;color:#172414;padding:10px 13px;font-size:10px;font-weight:900}
+.host-map-search button:disabled{opacity:.6}
+.host-location-map{height:300px;width:100%;max-width:100%;border-radius:9px;border:1px solid #dce5d8;overflow:hidden;z-index:0;background:#e9eee5}
+.host-map-hint{display:flex;align-items:flex-start;gap:8px;margin-top:10px;color:#63735d;font-size:10px;line-height:1.5}
+.host-map-hint svg{flex:0 0 auto;color:#6d9f49}
+.host-coordinates{margin-top:7px;color:#99a294;font-size:9px;font-variant-numeric:tabular-nums}
+.game-detail-map{margin:0 0 18px;border:1px solid #e3e9df;border-radius:9px;overflow:hidden}
+.game-detail-map iframe{display:block;width:100%;height:190px;border:0}
+.game-detail-map>a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;color:#5d8542;text-decoration:none;font-size:10px;font-weight:800}
+@media(max-width:560px){.host-location-map{height:250px}.host-map-search{gap:6px;padding-left:9px}.host-map-search button{padding:10px 9px}}
