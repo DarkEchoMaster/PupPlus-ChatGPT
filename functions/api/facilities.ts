@@ -12,7 +12,7 @@ export const onRequestGet:PagesFunction<Env>=async({env,request})=>{
  try{
   const url=new URL(request.url),mine=url.searchParams.get("mine")==="1";
   if(mine){const user=await currentUser(env,request);if(!user)return json({error:"Sign in to view your facilities."},401);if(user.account_type!=="facility")return json({error:"Facility accounts only."},403);
-   const {results}=await env.DB.prepare("SELECT id,name,description,address,city,phone,email,website,status,created_at FROM facilities WHERE owner_id=? ORDER BY created_at DESC").bind(user.id).all();return json({facilities:results});
+   const {results}=await env.DB.prepare("SELECT id,name,description,address,city,phone,email,website,status,door_checkin_enabled,created_at FROM facilities WHERE owner_id=? ORDER BY created_at DESC").bind(user.id).all();return json({facilities:results});
   }
   const city=url.searchParams.get("city");
   let sql="SELECT f.id,f.name,f.description,f.address,f.city,COUNT(DISTINCT s.id) AS spaces,COUNT(DISTINCT CASE WHEN r.status='confirmed' AND r.starts_at>=datetime('now') THEN r.id END) AS upcoming_bookings,COUNT(DISTINCT CASE WHEN e.status='published' AND e.starts_at>=datetime('now') THEN e.id END) AS upcoming_events FROM facilities f LEFT JOIN facility_spaces s ON s.facility_id=f.id LEFT JOIN facility_reservations r ON r.facility_id=f.id LEFT JOIN facility_events e ON e.facility_id=f.id WHERE f.status='active'";
@@ -32,4 +32,21 @@ export const onRequestPost:PagesFunction<Env>=async({env,request})=>{
   const facility=await env.DB.prepare("SELECT id,name,description,address,city,status,created_at FROM facilities WHERE id=? AND owner_id=?").bind(id,user.id).first();
   return json({facility},201);
  }catch(error){console.error("PupPlus facility registration failed",error);return json({error:"Could not register this facility. Please try again."},500);}
+};
+
+export const onRequestPatch:PagesFunction<Env>=async({env,request})=>{
+ try{
+  const user=await currentUser(env,request);
+  if(!user)return json({error:"Sign in to manage facility settings."},401);
+  if(user.account_type!=="facility")return json({error:"Facility accounts only."},403);
+  const body=await request.json() as {facilityId?:string;doorCheckinEnabled?:boolean};
+  const facilityId=String(body.facilityId||"").trim();
+  if(!facilityId||typeof body.doorCheckinEnabled!=="boolean")return json({error:"Choose a facility and a valid check-in setting."},400);
+  const result=await env.DB.prepare("UPDATE facilities SET door_checkin_enabled=? WHERE id=? AND owner_id=?").bind(body.doorCheckinEnabled?1:0,facilityId,user.id).run();
+  if(!result.meta.changes)return json({error:"Facility not found or you do not have permission to change it."},404);
+  return json({updated:true,facilityId,doorCheckinEnabled:body.doorCheckinEnabled});
+ }catch(error){
+  console.error("PupPlus facility settings update failed",error);
+  return json({error:"Could not update facility settings. Please try again."},500);
+ }
 };
