@@ -384,3 +384,26 @@ img,video,iframe{max-width:100%}
 .owned-facility{display:block}.owned-facility-select{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:0;background:transparent;padding:0 0 12px;cursor:pointer}.owned-facility-select h3{margin:0 0 5px;color:#2f3d31;font-size:14px}.owned-facility-select p{margin:0;color:#7a8675;font-size:11px}.owned-facility-select>b{color:#587d48;font-size:11px;white-space:nowrap}.owned-facility.selected{background:#f8fbf6;border-radius:10px;padding:12px}.owned-facility.selected .facility-door-setting{padding-bottom:2px}
 @media(max-width:760px){.facility-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.facility-tool-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.facility-dashboard{padding:16px}.facility-dashboard-head{align-items:flex-start}.facility-dashboard-head .outline-btn{font-size:11px;padding:8px}}
 @media(max-width:420px){.facility-tool-grid{grid-template-columns:1fr 1fr}.facility-tool-fields{grid-template-columns:1fr}.facility-dashboard-head h2{font-size:23px}}
+
+/* Expanded facility management center */
+.facility-banner{width:100%;height:210px;border-radius:18px;background-position:center;background-size:cover;margin-bottom:22px;overflow:hidden}
+.facility-banner-preview{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin:6px 0 14px}
+.facility-card-thumb{width:54px;height:44px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.facility-subhead{margin:26px 0 10px!important;padding-top:18px;border-top:1px solid var(--line,#e8e8e8)}
+.facility-action-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.small-action{border:1px solid #dedede;background:#fff;color:#252525;border-radius:9px;padding:9px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.small-action.primary{background:#171717;border-color:#171717;color:#fff}
+.small-action:disabled{opacity:.5;cursor:not-allowed}
+.facility-invite-link{display:grid;gap:9px;margin:18px 0;padding:16px;border:1px solid #dce8df;background:#f7faf7;border-radius:12px}
+.facility-invite-link input{width:100%;min-width:0;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#222}
+.facility-tool-form label small{display:block;color:#777;font-size:11px;font-weight:400;margin-top:6px}
+.facility-door-setting{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px;border:1px solid #e5e5e5;border-radius:13px;margin:14px 0 20px}
+.facility-door-setting small{display:block;color:#777;margin-top:5px}
+.facility-tool-section textarea{resize:vertical}
+@media(max-width:680px){
+ .facility-banner{height:145px;border-radius:13px}
+ .facility-action-row{justify-content:flex-start}
+ .facility-tool-list article{align-items:flex-start;gap:12px}
+ .facility-door-setting{align-items:flex-start}
+ .facility-invite-link{padding:12px}
+}
