@@ -25,7 +25,7 @@ export const onRequestPost:PagesFunction<Env>=async({env,request,params})=>{
    const accountType=body.accountType==="facility"?"facility":"player";
    if(name.length<2||name.length>80)return json({error:"Enter your name (2–80 characters)."},400);
    const salt=hex(bytes(16));const hash=await passwordHash(password,salt);const id=crypto.randomUUID();
-   try{await env.DB.prepare("INSERT INTO users(id,name,email,password_hash,password_salt,account_type) VALUES(?,?,?,?,?,?)").bind(id,name,email,hash,salt,accountType).run()}
+   try{await env.DB.prepare("INSERT INTO users(id,name,email,password_hash,password_salt,account_type,display_name,role) VALUES(?,?,?,?,?,?,?,?)").bind(id,name,email,hash,salt,accountType,name,accountType==="facility"?"club":"player").run()}
    catch{return json({error:"An account with that email may already exist."},409)}
    user={id,name,email,account_type:accountType};
   }else{
