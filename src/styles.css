@@ -345,3 +345,15 @@ img,video,iframe{max-width:100%}
  .nav-links .menu-profile-link{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:7px;background:#a5e76b;color:#172414;font-size:11px;font-weight:900;text-decoration:none}
  .nav-links .mobile-login-link{display:flex;align-items:center;gap:8px}
 }
+
+
+/* Facility door check-in preference */
+.facility-door-setting{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:13px 14px;border:1px solid #e7e9e6;border-radius:12px;background:#f8faf8}
+.facility-door-setting>div{display:grid;gap:4px}
+.facility-door-setting b{font-size:13px;color:#17231b}
+.facility-door-setting small{font-size:12px;color:#6b756d;line-height:1.4}
+.door-toggle{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;border:1px solid #d7ddd8;border-radius:999px;padding:7px 11px;background:#fff;color:#48544b;font-size:12px;font-weight:700;cursor:pointer}
+.door-toggle span{width:8px;height:8px;border-radius:50%;background:#9aa39c}
+.door-toggle.enabled{border-color:#b8d8c2;background:#edf8f0;color:#176b37}
+.door-toggle.enabled span{background:#25964d}
+@media(max-width:560px){.facility-door-setting{align-items:flex-start;flex-direction:column}.door-toggle{align-self:flex-start}}
