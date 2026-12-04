@@ -4,7 +4,7 @@ export const onRequestOptions: PagesFunction = () => new Response(null, { header
 export const onRequestGet: PagesFunction<Env> = async ({ env, request }) => {
  try {
   const url = new URL(request.url); const city = url.searchParams.get("city");
-  let query = "SELECT g.*, (SELECT COUNT(*) FROM bookings b WHERE b.game_id=g.id AND b.status='confirmed') AS booked FROM games g WHERE g.status='open' AND g.starts_at >= datetime('now')";
+  let query = "SELECT g.*, (SELECT COUNT(*) FROM bookings b WHERE b.game_id=g.id AND b.status='confirmed') AS booked FROM games g WHERE g.status='open' AND datetime(replace(g.starts_at,'T',' ')) >= datetime('now')";
   const values: string[] = [];
   if (city) { query += " AND lower(g.city) LIKE lower(?)"; values.push("%"+city+"%"); }
   query += " ORDER BY g.starts_at LIMIT 60";
@@ -18,6 +18,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ env, request }) => {
   const required = ["organizerType","organizerId","sport","activityType","title","venue","address","city","startsAt","format","skillLevel","capacity","latitude","longitude"];
   for (const key of required) if (!body[key]) return json({ error: "Missing field: "+key }, 400);
   if (!["player","club"].includes(String(body.organizerType))) return json({ error: "Invalid organizer type" }, 400);
+  const startsAt = String(body.startsAt ?? "");
+  const startMillis = Date.parse(startsAt);
+  if (!Number.isFinite(startMillis) || startMillis <= Date.now()) return json({ error: "Choose a future event date and time. Ticket sales close automatically when the event starts." }, 400);
   const capacity = Number(body.capacity), price = Math.round(Number(body.price ?? 0) * 100);
   if (!Number.isInteger(capacity) || capacity < 2 || capacity > 100 || !Number.isFinite(price) || price < 0) return json({ error: "Check capacity and price" }, 400);
   const id = crypto.randomUUID();
