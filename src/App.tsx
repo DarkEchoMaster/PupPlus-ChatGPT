@@ -114,7 +114,6 @@ function HostGamePage(){
  {step===4&&<div className="host-form-step"><h3>Ready to bring people together?</h3><p>Review the details before publishing your game.</p><div className="host-review"><div className="host-review-image" style={{backgroundImage:'url("'+sportImage(form.sport)+'")'}}/><div className="host-review-content"><span>{form.sport} · {form.activityType}</span><h3>{form.title||"Your game title"}</h3><p><MapPin size={14}/>{form.venue||"Your venue"} · {form.city}</p><p><small>Map pin: {Number(form.latitude).toFixed(5)}, {Number(form.longitude).toFixed(5)}</small></p><p><CalendarDays size={14}/>{form.startsAt?new Date(form.startsAt).toLocaleString():"Choose date and time"}</p><p><Users size={14}/>{form.capacity} players · {money(Math.round(Number(form.price||0)*100))} per player</p><small>{form.skillLevel} · {form.format}</small></div></div></div>}
  {error&&<div className="host-error" role="alert">{error}</div>}<div className="host-actions">{step>0&&<button type="button" className="host-back" onClick={prev}><ChevronLeft size={17}/> Back</button>}<button type="submit" className="host-next" disabled={busy}>{busy?"Publishing…":step===4?"Publish game":"Continue"} <ArrowRight size={17}/></button></div></form></section></main></div>;
 }
-
 function TicketPage(){
  const gameId=new URLSearchParams(window.location.search).get("gameId")||"";
  const [ticket,setTicket]=useState<any>(null);
@@ -123,7 +122,7 @@ function TicketPage(){
  useEffect(()=>{let active=true;(async()=>{try{
   if(!gameId)throw Error("No event was selected.");
   const r=await fetch("/api/bookings",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({gameId})});
-  const d=await r.json();if(!r.ok)throw Error(d.error||"Ticket purchase could not be completed.");
+  const d=await r.json() as {error?:string; [key:string]:any};if(!r.ok)throw Error(d.error||"Ticket purchase could not be completed.");
   if(active)setTicket(d);
  }catch(e){if(active)setError(e instanceof Error?e.message:"Could not load your ticket.");}
  finally{if(active)setLoading(false);}})();return()=>{active=false};},[gameId]);
